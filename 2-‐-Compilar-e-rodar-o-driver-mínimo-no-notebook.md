@@ -14,6 +14,6 @@ Descreva brevemente quais comandos de terminal foram necessários para encontrar
 Obs: Foi necessário adicionar `0x` no início de ambas IDs, transformando em hex value. 
 
 ### Responsáveis
-* Arthur : Ideação, código escrito e transformação do `VENDOR_ID` e `PRODUCT_ID` em Hex value.
+* Arthur Douglas: Ideação, código escrito e transformação do `VENDOR_ID` e `PRODUCT_ID` em Hex value.
 * Kid Mendes : Ideação, documentação e código escrito
 * Tarcisio Marinho : Ideação, código escrito e commit.
