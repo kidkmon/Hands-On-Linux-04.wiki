@@ -13,6 +13,13 @@
 
 
 
+A primeira montagem da placa os componentes estavam todos em série, dessa forma, condicionando o LED está sempre em 3,3Vdc e os comandos não estavam sendo mostrados no console do arduino.
+ 
+
+
+
+
+
 
 
 Após a montagem do circuito do smartlap próximo passo deve ser firmware deve ser programado no Arduino IDE Use como base o arquivo.
