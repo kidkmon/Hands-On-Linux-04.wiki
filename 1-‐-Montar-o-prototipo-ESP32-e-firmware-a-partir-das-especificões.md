@@ -32,7 +32,7 @@ O firmware deve se comunicar pela porta serial do computador e responder os segu
 
 
 
- * Alexandre Bruno: Responsável por auxiliar na conexão do firmware com o Arduino,e  junto com a equipe a mexer no código, e notar a falta de informações no código e valores.
+ * Alexandre Bruno: Responsável por auxiliar na conexão do firmware com o Arduino IDE, e junto com a equipe a mexer no código, e notar a falta de informações no código e valores.
 
 * Matheus Fernandes: Responsável por montar Hardware, fazer um protótipo online do circuito, realizar ajustes no firmware e no código do smartlamp.ino
 
