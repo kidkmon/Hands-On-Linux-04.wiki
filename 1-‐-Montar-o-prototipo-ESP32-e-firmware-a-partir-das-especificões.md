@@ -27,9 +27,9 @@ O firmware deve se comunicar pela porta serial do computador e responder os segu
 
  * Alexandre Bruno: Responsável por montar Hardware, e foi feito a montagem, junto com a equipe a mexer no código, e notar a falta de informações no código e valores.
 
-* Matheus Fernandes: Hardware, protótipo online do circuito, ajustes no firmware e no código do smartlamp.ino.
+* Matheus Fernandes: Responsável por montar Hardware, fazer um protótipo online do circuito, realizar ajustes no firmware e no código do smartlamp.ino
 
-* Helen Reis: Hardware, documentação, ajustes no firmware.
+* Helen Reis: Responsável por montar o Hardware, fazer a documentação, e ajustes no firmware.
 
 * VENDOR_ID e PRODUCT_ID indefinidos – Você deve substituir SUBSTITUA_PELO_VENDORID e SUBSTITUA_PELO_PRODUCTID por valores reais : 0x10C4, 0xEA60 para o CP2102).
 
