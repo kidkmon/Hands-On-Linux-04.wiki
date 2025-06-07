@@ -23,7 +23,21 @@ Segunda montagem:
 <p align="center">
 <img src="https://i.imgur.com/i9RurPi.jpeg" width="800" margin="center">
 </p>
-
+Como podemos ver na imagem da segunda montagem, foi feita as seguintes conexões:
+<br>
+O anodo do led foi conectado a entrada GPIO25 do Esp32;
+<br>
+Uma ponta do resistor 1 de 10kOhm em série com o catodo do led;
+<br>
+A outra ponta do resistor 1 conectado ao GND do Esp32;
+<br>
+Uma ponta do LDR conectado ao 3V3 do Esp32;
+<br>
+A outra ponta do LDR conectado no GPIO34 do Esp32;
+<br>
+Uma ponta do resistor 2 de 10kOhm em paralelo com uma ponta do LDR (A mesma conectada ao GPIO34);
+<br>
+A outra ponta do resistor 2 conectado ao GND do Esp32.
  
 
 
