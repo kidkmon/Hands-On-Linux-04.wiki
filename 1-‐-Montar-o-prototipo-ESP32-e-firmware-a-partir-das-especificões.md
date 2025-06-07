@@ -56,16 +56,44 @@ No código ajustado, foi atendido os itens solicitados:
 <br>
 Imagem com a saída dos comandos:
 <br>
+<br>
+
 <p align="center">
 <img src="https://i.imgur.com/Wdfeoev.png" width="800">
 </p>
 
+Imagem com SET_LED = 10:
+<br>
+<p align="center">
+<img src="https://i.imgur.com/qpFYohj.jpeg" width="800">
+</p>
 
+Imagem com SET_LED = 100:
+<br>
+<p align="center">
+<img src="https://i.imgur.com/4MHnmCm.jpeg" width="800">
+</p>
 
+Imagem com GET_LDR baixo, sem luz próxima:
+<br>
+<p align="center">
+<img src="https://i.imgur.com/XXR0hYz.jpeg" width="800">
+</p>
 
+Imagem com GET_LDR alto, com luz próxima:
+<br>
+<p align="center">
+<img src="https://i.imgur.com/rE5HUEC.jpeg" width="800">
+</p>
 
- * Alexandre Bruno: Responsável por auxiliar na conexão do firmware com o Arduino IDE, e junto com a equipe a mexer no código, e notar a falta de informações no código e valores.
+Valores das imagens de GET_LDR com valor baixo (sem luz) e GET_LDR com valor alto (com luz), respectivamente:
+<br>
+<p align="center">
+<img src="https://i.imgur.com/57JhaNr.png" width="800">
+</p>
 
-* Matheus Fernandes: Responsável por montar Hardware, fazer um protótipo online do circuito, ajustes na documentação, realizar ajustes no firmware e no código do smartlamp.ino
+ * Alexandre Bruno: Responsável por auxiliar na conexão do firmware com o Arduino IDE, e junto com a equipe, notar a falta de informações no código e valores.
+
+* Matheus Fernandes: Responsável por montar Hardware, ajustes na documentação, realizar ajustes no firmware e arrumar o código do smartlamp.ino
 
 * Helen Reis: Responsável por montar o Hardware, fazer a documentação da montagem e execução, e ajustes no firmware.
