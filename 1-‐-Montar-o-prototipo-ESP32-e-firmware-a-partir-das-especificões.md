@@ -53,6 +53,7 @@ No código ajustado, foi atendido os itens solicitados:
 * SET_LED X
 * GET_LED
 * GET_LDR
+<br>
 Imagem com a saída dos comandos:
 <br>
 <p align="center">
