@@ -94,6 +94,6 @@ Valores das imagens de GET_LDR com valor baixo (sem luz) e GET_LDR com valor alt
 
  * Alexandre Bruno: Responsável por auxiliar na conexão do firmware com o Arduino IDE, e junto com a equipe, notar a falta de informações no código e valores.
 
-* Matheus Fernandes: Responsável por montar Hardware, ajustes na documentação, realizar ajustes no firmware e arrumar o código do smartlamp.ino
+* Matheus Fernandes: Responsável por montar Hardware, ajustes na documentação, realizar ajustes no firmware e arrumar o código do smartlamp.ino.
 
-* Helen Reis: Responsável por montar o Hardware, fazer a documentação da montagem e execução, e ajustes no firmware.
+* Helen Reis: Responsável por montar o Hardware, fazer a documentação da montagem e execução, ajustes no firmware e smartlamp.ino.
