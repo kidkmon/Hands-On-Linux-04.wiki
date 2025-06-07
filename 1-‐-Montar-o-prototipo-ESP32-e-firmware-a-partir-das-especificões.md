@@ -41,10 +41,23 @@ A outra ponta do resistor 2 conectado ao GND do Esp32.
  
 
 
-Após a montagem do circuito do smartlap próximo passo deve ser firmware deve ser programado no Arduino IDE. O firmware deve se comunicar pela porta serial do computador e responder os seguintes.
-
-
-
+Após a montagem do circuito do smartlap próximo passo deve ser firmware deve ser programado no Arduino IDE. O firmware deve se comunicar pela porta serial do computador.
+<br>
+O código do smartlamp.ino foi ajustado para funcionar corretamente no Arduino:
+[Código do smartlamp.ino](https://github.com/kidkmon/Hands-On-Linux-04/blob/main/smartlamp.ino)
+<br>
+Primeiramente, foi necessário realizar a conexão da porta serial com o computador e verificar se estava reconhecendo o Esp32 (lsusb);
+<br>
+No código ajustado, foi atendido os itens solicitados:
+<br>
+* SET_LED X
+* GET_LED
+* GET_LDR
+Imagem com a saída dos comandos:
+<br>
+<p align="center">
+<img src="https://i.imgur.com/Wdfeoev.png" width="800">
+</p>
 
 
 
@@ -52,6 +65,6 @@ Após a montagem do circuito do smartlap próximo passo deve ser firmware deve s
 
  * Alexandre Bruno: Responsável por auxiliar na conexão do firmware com o Arduino IDE, e junto com a equipe a mexer no código, e notar a falta de informações no código e valores.
 
-* Matheus Fernandes: Responsável por montar Hardware, fazer um protótipo online do circuito, realizar ajustes no firmware e no código do smartlamp.ino
+* Matheus Fernandes: Responsável por montar Hardware, fazer um protótipo online do circuito, ajustes na documentação, realizar ajustes no firmware e no código do smartlamp.ino
 
 * Helen Reis: Responsável por montar o Hardware, fazer a documentação da montagem e execução, e ajustes no firmware.
