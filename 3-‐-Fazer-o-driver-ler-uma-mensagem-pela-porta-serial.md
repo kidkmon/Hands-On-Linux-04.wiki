@@ -43,7 +43,7 @@ Ao final, na função `usb_probe`, o valor retornado por `usb_read_serial()` é 
 
 | Aluno(a) | Principais Contribuições |
 | :--- | :--- |
-| **[Matheus Fernandes]** | Ideação e código escrito, implementação do smart.ino. Implementação da função `usb_read_serial`, utilizando `usb_bulk_msg` para a leitura e `sscanf` para a extração do valor numérico. Laço de `retries` na função de leitura. Implementação da Função para enviar o comando de ativação para a UART do CP210x (activate_cp210x_uart) |
+| **[Matheus Fernandes]** | Ideação e código escrito. Documentação. Implementação do smart.ino. Implementação da função `usb_read_serial`, utilizando `usb_bulk_msg` para a leitura e `sscanf` para a extração do valor numérico. Laço de `retries` na função de leitura. Implementação da Função para enviar o comando de ativação para a UART do CP210x (activate_cp210x_uart) |
 | **[Kid Mendes]** | Ideação e código escrito, tratamento de leitura do buffer. |
 | **[Arthur Douglas** | Ideação e código escrito, ajustes no smartlamp.ino |
 | **[Tarcisio Marinho]** |Ideação e código escrito. |
