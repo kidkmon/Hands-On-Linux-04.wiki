@@ -39,11 +39,34 @@ Ao final, na função `usb_probe`, o valor retornado por `usb_read_serial()` é 
 * Fazer com o que o driver se comunicasse de forma que conseguissimos extrair os valores, problemas de comunicação.
 * Sincronização, já que a comunicação USB não é instantânea. Após enviar o comando "GET\_LDR", era preciso garantir que o driver não tentasse ler a resposta antes que o firmware do SmartLamp tivesse tempo de processar o comando e enviá-la. A solução inicial com `msleep()` ajudou, mas a adição de um laço de tentativas (`retries`) na função de leitura tornou o driver mais resiliente a variações no tempo de resposta do dispositivo.
 
+### **Dificuldade principal: Comunicação e a Necessidade do `activate_uart`**
+
+Durante o desenvolvimento do serial.c, o desafio foi estabelecer uma comunicação estável com o dispositivo. Embora o dispositivo funcionasse perfeitamente com drivers genéricos do sistema (como o `cp210x`, acessível via Arduino IDE), nosso driver customizado enfrentou problemas persistentes de comunicação que não eram imediatamente óbvios.
+
+
+As tentativas de ler dados do dispositivo resultava em um erro de **timeout (`-110`)**. O log do kernel indicava que o nosso driver estava tentando ler dados, mas o dispositivo nunca enviava uma resposta. Isso criava um problema: sabíamos que o firmware do ESP32 estava ativamente enviando dados (provado pelo Serial Monitor), mas do ponto de vista do nosso driver, o dispositivo não retornava nada.
+
+
+Tentativas de resolver isso com técnicas padrão de driver, como limpar o estado do endpoint (`usb_clear_halt`) ou esvaziar buffers, não deram certo, provando que a causa era mais específica do dispositivo.
+
+
+A descoberta que levou a solução foi entender o funcionamento do chip CP2102. Ele não é um simples dispositivo de armazenamento USB, mas sim uma "ponte" que emula uma porta serial sobre o barramento USB. Então, ele precisa de uma sequência de inicialização específica.
+
+O driver `cp210x` oficial do Linux realiza essa inicialização complexa automaticamente, enviando uma série de comandos de controle (`usb_control_msg`) para configurar e **ativar** a interface UART do chip. Então, por isso funciona no Arduino. Nosso driver não fazia isso, ele assumia que os canais de dados estariam prontos para uso imediatamente.
+
+A ausência de um comando de ativação era a root cause. O chip permanecia com sua interface serial interna desativada, e por isso não respondia às nossas tentativas de leitura, causando o timeout inicial. Mesmo após ativá-lo uma vez, ele entrava em um estado inconsistente que resultava no erro `EAGAIN` nas chamadas seguintes.
+
+Foi usado o CodeBrowser para procurar o driver oficial do cp210x e entender como ele funcionava, na linha 339 é possivel ver que ele é primeiramente ativado.
+
+A solução foi replicar o comportamento do driver oficial. Foi implementada uma função `activate_cp210x_uart`, que utiliza `usb_control_msg` para enviar o comando específico do fabricante (`CP210X_IFC_ENABLE`) que **liga a interface UART** do chip.
+
+Para garantir a estabilidade, essa função de ativação precisou ser chamada em outros lugares além do `probe`, foi chamada antes de cada transação de escrita ou leitura iniciada pelo userspace. Isso garantiu que o dispositivo estivesse sempre em um estado conhecido e pronto para a comunicação, resolvendo tanto o problema de timeout quanto o erro `EAGAIN` e permitindo que o driver funcionasse.
+
 ### **Alunos Responsáveis e Contribuições**
 
 | Aluno(a) | Principais Contribuições |
 | :--- | :--- |
-| **[Matheus Fernandes]** | Ideação e código escrito. Documentação. Implementação do smart.ino. Implementação da função `usb_read_serial`, utilizando `usb_bulk_msg` para a leitura e `sscanf` para a extração do valor numérico. Laço de `retries` na função de leitura. Implementação da Função para enviar o comando de ativação para a UART do CP210x (activate_cp210x_uart) |
+| **[Matheus Fernandes]** | Ideação e código escrito. Documentação. Implementação do smart.ino. Implementação da função `usb_read_serial`, utilizando `usb_bulk_msg` para a leitura e `sscanf` para a extração do valor numérico. Laço de `retries` na função de leitura. Descobrimento do problema de comunicação do esp32, checando o driver original do cp210x através do codebrowser. Implementação da Função para enviar o comando de ativação para a UART do CP210x (activate_cp210x_uart) |
 | **[Kid Mendes]** | Ideação e código escrito, tratamento de leitura do buffer. |
 | **[Arthur Douglas** | Ideação e código escrito, ajustes no smartlamp.ino |
 | **[Tarcisio Marinho]** |Ideação e código escrito. |
