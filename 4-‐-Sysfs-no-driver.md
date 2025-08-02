@@ -21,4 +21,4 @@ Para criar o arquivo /sys/kernel/smartlamp/led, foi usado uma kobj_attribute com
 
 | Aluno(a) | Principais Contribuições |
 | :--- | :--- |
-| **[Matheus Fernandes]** | Implementação da função led_show e a lógica de comunicação para obter o valor do dispositivo, estruturação  a criação do kobject e do grupo de atributos no probe e todo o resto, e documentação |
+| **[Matheus Fernandes]** | Implementação da função led_show e a lógica de comunicação para obter o valor do dispositivo, estruturação e criação do kobject e do grupo de atributos no probe e todo o resto, e documentação |
