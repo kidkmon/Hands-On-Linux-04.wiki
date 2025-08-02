@@ -1,8 +1,12 @@
-O sysfs é um sistema de arquivos virtual do Linux. Ele exporta informações sobre os dispositivos e drivers do sistema para o espaço do usuário através de uma estrutura de diretórios e arquivos simples. Com isso é possivel usar comandos de arquivo padrão, como cat para ler e echo para escrever, como vai ser utilizado nesdsa atividade, em vez de chamadas de sistema complexas.
-***
+
+### **O que é o sysfs:**
+
+O sysfs é um sistema de arquivos virtual do Linux. Ele exporta informações sobre os dispositivos e drivers do sistema para o userspace através de uma estrutura de diretórios e arquivos simples. Com isso é possivel usar comandos de arquivo padrão, como cat para ler e echo para escrever, que vai ser utilizado nessa atividade, em vez de chamadas de sistema complexas.
+
+### **Sobre o kobj_attribute**
+
 O struct kobj_attribute é a estrutura usada para definir um arquivo dentro de um diretório no sysfs. Ela conecta as propriedades de um arquivo com as funções do driver que serão chamadas quando o arquivo for lido ou escrito.
 
-***
 Para criar o arquivo /sys/kernel/smartlamp/led, foi usado uma kobj_attribute com quatro componentes principais:
 
 * Nome (.attr.name): Definido como "led". É o nome do arquivo que aparece no diretório do sysfs e que o usuário vai interagir.
