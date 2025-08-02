@@ -36,7 +36,7 @@ Ao final, na função `usb_probe`, o valor retornado por `usb_read_serial()` é 
 * Nem todas as vezes o valor do buffer irá conseguir ler na primeira tentativa, pois podem existir certos ruídos durante o processo de comunicação com o driver, esses ruídos precisam ser tratados.
 * Converter o buffer em um array.
 * Filtrar o valor do array e retornar o valor na função `usb_read_serial`.
-* Fazer com o que o driver se comunicasse de forma que conseguissimos extrair os valores, problemas de comunicação.
+* Fazer com o que o driver se comunicasse de forma que conseguissimos extrair os valores e outros problemas de comunicação.
 * Sincronização, já que a comunicação USB não é instantânea. Após enviar o comando "GET\_LDR", era preciso garantir que o driver não tentasse ler a resposta antes que o firmware do SmartLamp tivesse tempo de processar o comando e enviá-la. A solução inicial com `msleep()` ajudou, mas a adição de um laço de tentativas (`retries`) na função de leitura tornou o driver mais resiliente a variações no tempo de resposta do dispositivo.
 
 ### **Dificuldade principal: Comunicação e a Necessidade do `activate_uart`**
