@@ -13,6 +13,8 @@ Para criar o arquivo /sys/kernel/smartlamp/led, foi usado uma kobj_attribute com
 
 * Função store (led_store): É a função chamada quando se escreve no arquivo (echo). Ela converte o texto enviado pelo usuário em um número, envia o comando SET_LED correspondente para o dispositivo para alterar a luminosidade e consome a resposta de confirmação.
 
-***
-Responsável: Matheus Fernandes Oliveira (Shakka)
-* Implementação da função led_show e a lógica de comunicação para obter o valor do dispositivo, estruturação  a criação do kobject e do grupo de atributos no probe e entre outras, e documentação. 
+### **Alunos Responsáveis e Contribuições**
+
+| Aluno(a) | Principais Contribuições |
+| :--- | :--- |
+| **[Matheus Fernandes]** | Implementação da função led_show e a lógica de comunicação para obter o valor do dispositivo, estruturação  a criação do kobject e do grupo de atributos no probe e todo o resto, e documentação |
