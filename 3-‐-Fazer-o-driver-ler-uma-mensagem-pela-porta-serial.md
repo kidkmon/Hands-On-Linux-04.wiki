@@ -58,7 +58,7 @@ A ausência de um comando de ativação era a root cause. O chip permanecia com 
 
 Foi usado o CodeBrowser para procurar o driver oficial do cp210x e entender como ele funcionava, na linha 339 é possivel ver que ele é primeiramente ativado.
 
-A solução foi replicar o comportamento do driver oficial. Foi implementada uma função `activate_cp210x_uart`, que utiliza `usb_control_msg` para enviar o comando específico do fabricante (`CP210X_IFC_ENABLE`) que **liga a interface UART** do chip.
+A solução foi replicar o comportamento do driver oficial. Foi implementada uma função `activate_cp210x_uart`, que utiliza `usb_control_msg` para enviar o comando específico do fabricante (`CP210X_IFC_ENABLE`) que **liga a interface UART** do chip. Baseado na linha 651.
 
 Para garantir a estabilidade, essa função de ativação precisou ser chamada em outros lugares além do `probe`, foi chamada antes de cada transação de escrita ou leitura iniciada pelo userspace. Isso garantiu que o dispositivo estivesse sempre em um estado conhecido e pronto para a comunicação, resolvendo tanto o problema de timeout quanto o erro `EAGAIN` e permitindo que o driver funcionasse.
 
