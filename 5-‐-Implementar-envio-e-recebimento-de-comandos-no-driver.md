@@ -35,11 +35,13 @@ int usb_bulk_msg (struct usb_device * usb_dev, unsigned int pipe, void * data, i
 
 [Documentação: usb_bulk_msg](https://manpages.debian.org/jessie-backports/linux-manual-4.8/usb_bulk_msg.9)
 
+**Vídeo do driver rodando:** [teste_de_comandos.mp4](https://drive.google.com/file/d/1PTL3fT9STTG9HP178KyLzP02OFhIPQRt/view?usp=drivesdk)
+
 
 ### **Alunos Responsáveis e Contribuições**
 
 | Aluno(a) | Principais Contribuições |
 | :--- | :--- |
 | **[Matheus Fernandes]** | Implementação das demais funções sysfs , unificação criando a função principal, correção do erro em GET_TEMP e HUM, documentação da WIKI e do código. |
-| **[Kid Mendes]** | Auxilio na implementação das outras funções sysfs, como TEMP E HUM e ajuda na correção de um erro no firmware do GET TEMP e HUM. |
+| **[Kid Mendes]** | Auxilio na implementação das outras funções sysfs, como TEMP E HUM e ajuda na correção de um erro no firmware do GET TEMP e HUM. Gravação do vídeo |
 | **[Helen Reis]** | Documentação: resumo e referencia (manpages link). |
