@@ -56,7 +56,7 @@ O driver `cp210x` oficial do Linux realiza essa inicialização complexa automat
 
 A ausência de um comando de ativação era a root cause. O chip permanecia com sua interface serial interna desativada, e por isso não respondia às nossas tentativas de leitura, causando o timeout inicial. Mesmo após ativá-lo uma vez, ele entrava em um estado inconsistente que resultava no erro `EAGAIN` nas chamadas seguintes.
 
-Foi usado o CodeBrowser para procurar o driver oficial do cp210x e entender como ele funcionava, na linha 339 é possivel ver que ele é primeiramente ativado.
+Foi usado o CodeBrowser para procurar o driver oficial do cp210x ([código](https://codebrowser.dev/linux/linux/drivers/usb/serial/cp210x.c.html)) e entender como ele funcionava, na linha 339 é possivel ver que ele é primeiramente ativado.
 
 A solução foi replicar o comportamento do driver oficial. Foi implementada uma função `activate_cp210x_uart`, que utiliza `usb_control_msg` para enviar o comando específico do fabricante (`CP210X_IFC_ENABLE`) que **liga a interface UART** do chip. Baseado na linha 651.
 
