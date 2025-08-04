@@ -42,4 +42,4 @@ int usb_bulk_msg (struct usb_device * usb_dev, unsigned int pipe, void * data, i
 | :--- | :--- |
 | **[Matheus Fernandes]** | Implementação das demais funções sysfs , unificação criando a função principal, correção do erro em GET_TEMP e HUM, documentação da WIKI e do código. |
 | **[Kid Mendes]** | Auxilio na implementação das outras funções sysfs, como TEMP E HUM e ajuda na correção de um erro no firmware do GET TEMP e HUM. |
-| **[Helen Reis]** | Documentação. |
+| **[Helen Reis]** | Documentação: resumo e referencia (manpages link). |
