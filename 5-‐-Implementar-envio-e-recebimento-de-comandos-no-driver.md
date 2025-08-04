@@ -1,4 +1,4 @@
-## ** Funcionamento da função usb_bulk_msg **
+### **Funcionamento da função usb_bulk_msg**
 
 Essa função envia uma quantidade de mensagens para um específico endpoint e aguarda até a mensagem ser enviada. É a interface síncrona do kernel Linux para realizar transferências de dados do tipo "bulk" (em massa) com um dispositivo USB. Transferências bulk são projetadas para grandes quantidades de dados. Isso as torna ideais para comunicação serial, como no nosso caso.
 
